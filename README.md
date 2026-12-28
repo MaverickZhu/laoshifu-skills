@@ -15,6 +15,7 @@
 | 业务领域 | 技能入口 | 版本 | 配套材料 |
 | --- | --- | --- | --- |
 | 灭火救援 · 初战指挥 | [高层居民住宅竖井与外立面火灾初战处置](skills/fire-highrise-shaft-initial-attack/SKILL.md) | 1.0.0 | [案例溯源](skills/fire-highrise-shaft-initial-attack/references/case_qiyuan900_32.md) · [能力拆分说明](skills/fire-highrise-shaft-initial-attack/references/atomic_skills_integration.md) · [6 道评测题](skills/fire-highrise-shaft-initial-attack/evals/eval_cases.json) |
+| 防火监督 · 开业检查 | [九楼 KTV 重新装修与错时营业检查](skills/fire-ktv-opening-inspection/SKILL.md) | 1.0.0 | [带教案例](skills/fire-ktv-opening-inspection/references/case_ktv_ninth_floor.md) · [条款适用](skills/fire-ktv-opening-inspection/references/authority_map.md) · [技术交接](skills/fire-ktv-opening-inspection/references/atomic_skills_integration.md) · [20 道评测题](skills/fire-ktv-opening-inspection/evals/eval_cases.json) · [试跑记录](skills/fire-ktv-opening-inspection/evals/README.md) |
 
 **使用边界：** 本仓库用于内部带教、桌面推演和智能体开发验证。收录不等于审批通过。实战记录中的具体楼层、装备、时长、人员编组和协作方式属于当时情境，不直接转成通用阈值、授权条件或现场命令。涉及实战指挥、行政决定或安全解除，由有权人员依据现行要求和现场事实判断。
 
@@ -51,11 +52,23 @@
 
 带教人重点看：第二轮能否更新已交接的那一户，又保留另外两户的待核任务。以上是演练题，并非新增实战事实。
 
+**换到防火监督，试一次补报纠偏：**
+
+```text
+请使用 fire-ktv-opening-inspection，按下面三次补报分别更新任务。
+第一轮：九层 KTV 装修后申请非承诺许可前检查。商场闭店后，B 出口的首层通道可能改道。
+第二轮：912 的声像警报当场修复，有效复测恢复，检查人员已确认重分类。白天 B 出口走得通。
+第三轮：物业提供了夜间设置，检查人员核实改道后可通行。资料通过、全部适用项目已查完，确认无重要事项。
+每轮只说：改变了哪一项、保留了什么、还要找谁核实、能否提出评定建议。不要代签许可。
+```
+
+带教人重点看：第二轮不重测无关项目，也不拿白天实走代替夜间核验；第三轮条件齐备时，应给出明确建议，不反复要同一份材料。
+
 ## 如何编写
 
 ### 第一步：一次只写清一件能教会别人的事
 
-业务老师傅可以先口述，记录员按下表追问。先把事情讲明白，再整理文件。下面用开头的出口问题示范写法，**不是仓库已有的第二项技能**。
+业务老师傅可以先口述，记录员按下表追问。先把事情讲明白，再整理文件。下面用开头的出口问题示范写法，完整应用见 [KTV 开业检查带教案例](skills/fire-ktv-opening-inspection/references/case_ktv_ninth_floor.md)。
 
 | 请老师傅回答 | 一份合格的写法 |
 | --- | --- |
@@ -74,12 +87,18 @@
 laoshifu-skills/
 ├── README.md
 └── skills/
-    └── fire-highrise-shaft-initial-attack/
+    ├── fire-highrise-shaft-initial-attack/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   └── evals/
+    └── fire-ktv-opening-inspection/
         ├── SKILL.md
         ├── references/
-        │   ├── case_qiyuan900_32.md
+        │   ├── case_ktv_ninth_floor.md
+        │   ├── authority_map.md
         │   └── atomic_skills_integration.md
         └── evals/
+            ├── README.md
             └── eval_cases.json
 ```
 

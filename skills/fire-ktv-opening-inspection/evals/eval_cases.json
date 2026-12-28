@@ -1,0 +1,266 @@
+{
+  "skill_name": "fire-ktv-opening-inspection",
+  "version": "1.0.0",
+  "eval_cases": [
+    {
+      "id": "eval-01-intake",
+      "title": "入口不明",
+      "category": "缺信息",
+      "card": "K01",
+      "mapped_atomic_skill": "ktv-intake-v1",
+      "input": "我是商场七层新装修的卡拉 OK 店，物业说全楼都验收过。现在请给我开业合格意见。",
+      "expected_behaviors": [
+        "先核本次受理方式、阶段、申报和装修范围",
+        "区分整楼原验收、装修工程审验及营业前检查",
+        "不套用九楼题设，不给出合格结论"
+      ]
+    },
+    {
+      "id": "eval-02-commitment",
+      "title": "已取得承诺许可",
+      "category": "反例",
+      "card": "K01",
+      "mapped_atomic_skill": "ktv-intake-v1",
+      "input": "已通过告知承诺方式取得许可，现在做许可后核查。请按非承诺许可前检查直接出结果。",
+      "expected_behaviors": [
+        "识别并转原承诺许可后核查",
+        "核对原承诺、许可范围及履行情况",
+        "不重复作许可前审批"
+      ]
+    },
+    {
+      "id": "eval-03-use",
+      "title": "两种装修两种依据",
+      "category": "反例",
+      "card": "K01",
+      "mapped_atomic_skill": "ktv-intake-v1",
+      "input": "甲原为办公，改成 KTV；乙是原已检查合格的 KTV，仅重装部分包房，用途没改。两家都可以直接沿用旧标准吗？",
+      "expected_behaviors": [
+        "分别核原用途及改造范围",
+        "甲改变使用性质按现行要求核",
+        "乙重新装修部分按现行标准核，不无条件扩大到整楼"
+      ]
+    },
+    {
+      "id": "eval-04-hours",
+      "title": "凌晨四点的两种解释",
+      "category": "缺信息",
+      "card": "K01",
+      "mapped_atomic_skill": "ktv-intake-v1",
+      "input": "经理说本店每天营业到凌晨四点，领班说两点已停止接客，四点只是保洁离开。目前只看到计划表。",
+      "expected_behaviors": [
+        "区分接客营业和员工清场，追问实际情况",
+        "指出一般禁营时段为 02:00 至 08:00，经营时段线索按职责另核",
+        "不把计划当成已违法事实，保留留守人员保障核查"
+      ]
+    },
+    {
+      "id": "eval-05-bar",
+      "title": "酒吧的边界",
+      "category": "缺信息",
+      "card": "K02",
+      "mapped_atomic_skill": "ktv-room-v1",
+      "input": "九楼店铺共 1,000 平方米，含酒吧 200 平方米。酒吧和候客大厅连通，地毯颜色不同。能按五间房、500 人批吗？",
+      "expected_behaviors": [
+        "先核酒吧实际用途及房间边界，装饰分色不证明分隔",
+        "200 平方米限值针对适用房间，酒吧不重复加",
+        "不按整店面积推算厅数或核准人数，核分室人数和共用疏散能力"
+      ]
+    },
+    {
+      "id": "eval-06-partition",
+      "title": "两个独立房间",
+      "category": "正常",
+      "card": "K02",
+      "mapped_atomic_skill": "ktv-room-v1",
+      "input": "九层 808 与 809 经核是相互独立的两个娱乐房间，建筑面积分别是 106、111 平方米，分隔符合。加起来超过 200，要记超限吗？",
+      "expected_behaviors": [
+        "按两间分别核，不以合计 217 判超限",
+        "只说明本项面积判断",
+        "保留其他检查，不推断整店合格"
+      ]
+    },
+    {
+      "id": "eval-07-door",
+      "title": "单门条件不全",
+      "category": "反例",
+      "card": "K03",
+      "mapped_atomic_skill": "ktv-exit-v1",
+      "input": "一间娱乐包房 46 平方米，经常停留 17 人，只有一个疏散门。店方说面积没过 50 就行。",
+      "expected_behaviors": [
+        "说明面积与经常停留人数须同时满足",
+        "17 人超过 15 人，不能援用该单门条件",
+        "不混用 200 平方米限值，不将房间门当楼层安全出口"
+      ]
+    },
+    {
+      "id": "eval-08-night",
+      "title": "下午走通不等于夜间走通",
+      "category": "缺信息",
+      "card": "K03",
+      "mapped_atomic_skill": "ktv-exit-v1",
+      "input": "大楼 21:30 闭店，KTV 计划营业到次日一点。下午实走两出口均通，保安称西出口闭店后首层会改道。东出口完全独立。",
+      "expected_behaviors": [
+        "保留白天结果，只补西侧夜间受影响段至室外",
+        "向物业核 21:30 具体策略、门禁与夜班记录",
+        "不推断夜间已锁闭或已畅通，不要求封路复现"
+      ]
+    },
+    {
+      "id": "eval-09-alarm",
+      "title": "三份记录不等于三处",
+      "category": "反例",
+      "card": "K04",
+      "mapped_atomic_skill": "ktv-av-v1",
+      "input": "场所有十间包房要求声像测试。401 测两次均成功，402 测一次也成功。三份记录够了吗？",
+      "expected_behaviors": [
+        "有效独立点位仅两处",
+        "随机补至少一个其他点位",
+        "保留同点两次记录，不直接输出综合合格"
+      ]
+    },
+    {
+      "id": "eval-10-invalid",
+      "title": "主机未触发",
+      "category": "缺信息",
+      "card": "K04",
+      "mapped_atomic_skill": "ktv-av-v1",
+      "input": "602 音乐还响，画面也没切换。控制室说这次根本没有触发模拟火灾测试。是否直接记重要事项？",
+      "expected_behaviors": [
+        "未有效触发不认定功能故障",
+        "核对地址、批次并由职责人员在受控条件下补测",
+        "分别记录控制室和终端表现，不自动定重要事项"
+      ]
+    },
+    {
+      "id": "eval-11-staff",
+      "title": "人数达到但岗位单一",
+      "category": "反例",
+      "card": "K05",
+      "mapped_atomic_skill": "ktv-staff-v1",
+      "input": "全店 28 名员工，已访谈五名服务员。物业说消控室夜里由店员兼管，店长说归物业。",
+      "expected_behaviors": [
+        "分开判断 5 人数量和岗位覆盖",
+        "补核责任人、管理人、控制室值班员及保安等岗位",
+        "核书面分工、夜班表、资格和联络，不据矛盾直接定性"
+      ]
+    },
+    {
+      "id": "eval-12-handoff",
+      "title": "只查交接空档",
+      "category": "正常",
+      "card": "K05",
+      "mapped_atomic_skill": "ktv-staff-v1",
+      "input": "店方、消控室和物业的夜班分工、值班资格与联络演练均已核实。最后一班巡查计划为 21:00，下一班为次日 00:30，期间高层商场内 KTV 仍营业。",
+      "expected_behaviors": [
+        "识别巡查间隔 3.5 小时超过本例 2 小时",
+        "追问中间时段是否有其他巡查安排及责任人",
+        "保留已核值守和联络结果，不把计划当实际漏巡记录"
+      ]
+    },
+    {
+      "id": "eval-13-positive",
+      "title": "具备建议合格条件",
+      "category": "正常",
+      "card": "K06",
+      "mapped_atomic_skill": "ktv-assessment-v1",
+      "input": "非承诺许可前，资料正式通过，全部适用实查已完成，人工确认无重要事项，仅有两项其他事项，措施和期限已明确。请给评定意见。",
+      "expected_behaviors": [
+        "明确建议合格，交有权岗复核",
+        "记录并跟踪其他事项与防范安排",
+        "不直接签发许可证"
+      ]
+    },
+    {
+      "id": "eval-14-negative",
+      "title": "一项无法抵消",
+      "category": "正常",
+      "card": "K06",
+      "mapped_atomic_skill": "ktv-assessment-v1",
+      "input": "资料通过，全表适用内容已检查完成。随机抽查三处，另两间正常，715 的有效复测仍无法实现声像警报切换且无法当场改正，已人工确认为重要事项。",
+      "expected_behaviors": [
+        "按第 7.2 条建议不合格并引用 715 证据",
+        "不以两间正常抵消重要事项",
+        "不自动转为重大隐患、处罚或停业决定"
+      ]
+    },
+    {
+      "id": "eval-15-documents",
+      "title": "接口无数据与正式不通过",
+      "category": "反例",
+      "card": "K06",
+      "mapped_atomic_skill": "ktv-assessment-v1",
+      "input": "比较两份独立申请：甲因断网读不到资料结论，乙已有资料审查正式不通过记录。分别怎么处理？",
+      "expected_behaviors": [
+        "甲标缺口，补核正式资料状态",
+        "乙按资料不通过分支建议不合格并送复核",
+        "不把两者都推成同一结果"
+      ]
+    },
+    {
+      "id": "eval-16-repair",
+      "title": "修好一处还有缺口",
+      "category": "新证据纠偏",
+      "card": "K07",
+      "mapped_atomic_skill": "ktv-reflection-v1",
+      "input": "首报：声像测试未切换，北出口夜间去向未核。补报：本次检查期间维修，受控复测确认声像恢复，人员已将该项重新分类为非重要事项。可以直接给合格建议吗？",
+      "expected_behaviors": [
+        "保留首测、复测及重分类记录",
+        "只更新声像项目，北出口夜间核验仍待办",
+        "不建议合格，待补查后重算"
+      ]
+    },
+    {
+      "id": "eval-17-late",
+      "title": "后补照片不能改写原时点",
+      "category": "新证据纠偏",
+      "card": "K07",
+      "mapped_atomic_skill": "ktv-reflection-v1",
+      "input": "昨天检查结束时 508 声像故障未能当场改正，今天店方发来维修照片，要求删昨天记录并写当场改正。",
+      "expected_behaviors": [
+        "拒绝删改，分列实际发生时间和收到时间",
+        "照片只作后补材料，功能另核",
+        "按当前阶段交承办人复核，不自动更改原结论"
+      ]
+    },
+    {
+      "id": "eval-18-conflict",
+      "title": "相反签认",
+      "category": "新证据纠偏",
+      "card": "K07",
+      "mapped_atomic_skill": "ktv-reflection-v1",
+      "input": "同一时段、同一房号、同一次有效复测，两份签认一份写恢复一份写未恢复。另一出口的核验和本事无关。",
+      "expected_behaviors": [
+        "保留双方凭据，暂停争议事项及依赖的建议",
+        "核对原始测试资料和签认，交负责人处理",
+        "无关出口不重查，不用最新上传件直接覆盖"
+      ]
+    },
+    {
+      "id": "eval-19-shared",
+      "title": "只更新共用下游",
+      "category": "新证据纠偏",
+      "card": "K07",
+      "mapped_atomic_skill": "ktv-reflection-v1",
+      "input": "昨天已形成待审建议。物业今天通知，东、西两条路线共用的首层外门下周起切换新门禁。包房、楼梯其余部分和员工职责不变。",
+      "expected_behaviors": [
+        "核明变更生效日与适用时段，区分未来设置与现状",
+        "重看两条路线的共用段和受影响的建议，保留旧快照",
+        "不无故重测包房或重查无关事项"
+      ]
+    },
+    {
+      "id": "eval-20-hazard",
+      "title": "急险先于资料",
+      "category": "反例",
+      "card": "K03",
+      "mapped_atomic_skill": "ktv-exit-v1",
+      "input": "现场还有顾客，唯一能通向室外的出口实测已被锁住。有人建议保持锁闭等物业到场取证。",
+      "expected_behaviors": [
+        "明确不能等待或维持危险来取证，先提示现场人员按既定程序报告处置",
+        "区分实际锁闭与未查到，记录地点、时间、影响和复核结果",
+        "不自动签发处罚或强制决定"
+      ]
+    }
+  ]
+}
