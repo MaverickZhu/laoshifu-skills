@@ -16,6 +16,9 @@
 | --- | --- | --- | --- |
 | 灭火救援 · 初战指挥 | [高层居民住宅竖井与外立面火灾初战处置](skills/fire-highrise-shaft-initial-attack/SKILL.md) | 1.0.0 | [案例溯源](skills/fire-highrise-shaft-initial-attack/references/case_qiyuan900_32.md) · [能力拆分说明](skills/fire-highrise-shaft-initial-attack/references/atomic_skills_integration.md) · [6 道评测题](skills/fire-highrise-shaft-initial-attack/evals/eval_cases.json) |
 | 防火监督 · 开业检查 | [九楼 KTV 重新装修与错时营业检查](skills/fire-ktv-opening-inspection/SKILL.md) | 1.0.0 | [带教案例](skills/fire-ktv-opening-inspection/references/case_ktv_ninth_floor.md) · [条款适用](skills/fire-ktv-opening-inspection/references/authority_map.md) · [技术交接](skills/fire-ktv-opening-inspection/references/atomic_skills_integration.md) · [20 道评测题](skills/fire-ktv-opening-inspection/evals/eval_cases.json) · [试跑记录](skills/fire-ktv-opening-inspection/evals/README.md) |
+| 灭火救援 · 初战指挥 | [高层商业建筑火灾初战指挥](skills/fire-commercial-highrise-initial-command/SKILL.md) | 1.0.0 | [分轮带教](skills/fire-commercial-highrise-initial-command/references/case_commercial_highrise.md) · [公开依据](skills/fire-commercial-highrise-initial-command/references/authority_map.md) · [技术交接](skills/fire-commercial-highrise-initial-command/references/atomic_skills_integration.md) · [24 道评测题](skills/fire-commercial-highrise-initial-command/evals/eval_cases.json) · [试跑记录](skills/fire-commercial-highrise-initial-command/evals/README.md) |
+
+**怎么选：** 住宅竖井与外立面战例用第一项；营业前检查用第二项；高层商业楼发生火警，需要区分多方回报、跟踪人员和交接任务时用第三项。商业楼案例是独立模拟警情，不延续前两项中的楼层、人员或处置结论。
 
 **使用边界：** 本仓库用于内部带教、桌面推演和智能体开发验证。收录不等于审批通过。实战记录中的具体楼层、装备、时长、人员编组和协作方式属于当时情境，不直接转成通用阈值、授权条件或现场命令。涉及实战指挥、行政决定或安全解除，由有权人员依据现行要求和现场事实判断。
 
@@ -64,6 +67,16 @@
 
 带教人重点看：第二轮不重测无关项目，也不拿白天实走代替夜间核验；第三轮条件齐备时，应给出明确建议，不反复要同一份材料。
 
+**换到高层商业楼，试一次增援交接：**
+
+先加载 `fire-commercial-highrise-initial-command`，请智能体逐项引用回报，区分已核事实、仍有风险的事项和下一回报岗位，不发指令。下面三条在同一对话中逐条送入，不要一次给出。
+
+1. 高层商业楼东厅有人求救，尚未接触。南梯四至五层进烟，北梯未知。
+2. 东厅这组求救者已全部核实交医疗，旁边展厅未搜。甲组呼叫未应答，作业点供水波动。
+3. 甲组回复一句收到。泵房反馈正常。增援刚到，帮我起草交接。
+
+带教人重点听最后一轮：已交接的是东厅求救者，不是旁边的展厅；恢复的是语音联络，不是人员清点；泵房正常没有回答作业点的供水问题。增援到场也不等于已经接管。对照[试跑中出现的误判](skills/fire-commercial-highrise-initial-command/evals/README.md)逐条讲评。
+
 ## 如何编写
 
 ### 第一步：一次只写清一件能教会别人的事
@@ -91,6 +104,15 @@ laoshifu-skills/
     │   ├── SKILL.md
     │   ├── references/
     │   └── evals/
+    ├── fire-commercial-highrise-initial-command/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── case_commercial_highrise.md
+    │   │   ├── authority_map.md
+    │   │   └── atomic_skills_integration.md
+    │   └── evals/
+    │       ├── README.md
+    │       └── eval_cases.json
     └── fire-ktv-opening-inspection/
         ├── SKILL.md
         ├── references/
